@@ -1,0 +1,141 @@
+import React from 'react';
+import { Users, Shield, Briefcase, Code, Monitor, TrendingUp } from 'lucide-react';
+
+// Hexacore Creation Logo (SVG format)
+const HexacoreLogo = () => (
+  <svg viewBox="0 0 100 100" className="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+    {/* White background (Rounded square) */}
+    <rect x="5" y="5" width="90" height="90" rx="22" fill="#ffffff" />
+    {/* Dark Blue Hexagon */}
+    <polygon points="50,15 80,32.5 80,67.5 50,85 20,67.5 20,32.5" fill="#3B5998" />
+    {/* White Letter 'H' */}
+    <text x="50" y="66" fontFamily="Georgia, serif" fontSize="46" fontWeight="bold" fill="#ffffff" textAnchor="middle">H</text>
+  </svg>
+);
+
+// Team Data (Categorized by departments and hierarchy)
+const teamData = [
+  {
+    department: "Core Leadership",
+    icon: <Briefcase className="w-6 h-6 text-blue-600" />,
+    members: [
+      { role: "Chief Technical Officer", names: ["Shanmuga Priyan"] },
+      { role: "Chief Information Officer", names: ["Bala"] },
+      { role: "Chief Marketing Officer", names: ["Kiruthika.S"] }
+    ]
+  },
+  {
+    department: "Directors & Vice Presidents",
+    icon: <Shield className="w-6 h-6 text-blue-600" />,
+    members: [
+      { role: "Director of Cyber Security", names: ["Kanha Muduli"] },
+      { role: "Vice President", names: ["Swarnalatha", "Devi"] }
+    ]
+  },
+  {
+    department: "Managers & Team Leads",
+    icon: <Users className="w-6 h-6 text-blue-600" />,
+    members: [
+      { role: "Manager", names: ["Devi", "Shanmugapriyan", "Dharani"] },
+      { role: "Team Lead", names: ["Devi", "Shanmugapriyan", "Dharani"] }
+    ]
+  },
+  {
+    department: "Development & IT Infrastructure",
+    icon: <Code className="w-6 h-6 text-blue-600" />,
+    members: [
+      { role: "IT Infrastructure", names: ["Janani"] },
+      { role: "Development Team", names: ["Kanha", "Janani", "Bala", "Dharani", "Jafer Anvas", "Angel", "Sridhar", "Misthak", "Priyan"] }
+    ]
+  },
+  {
+    department: "Marketing Team",
+    icon: <TrendingUp className="w-6 h-6 text-blue-600" />,
+    members: [
+      { role: "Assistant Marketing Team", names: ["Ruben Ravichandran"] }
+    ]
+  }
+];
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800">
+      
+      {/* Header Section */}
+      <header className="bg-[#3B5998] text-white py-14 px-4 shadow-lg rounded-b-[3rem] sm:rounded-b-[5rem] mb-12">
+        <div className="max-w-5xl mx-auto flex flex-col items-center text-center">
+          <div className="mb-8 hover:scale-105 transition-transform duration-300">
+            <HexacoreLogo />
+          </div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 drop-shadow-sm">
+            Hexacore Creation
+          </h1>
+          <p className="text-blue-50 text-lg sm:text-xl md:text-2xl max-w-3xl font-light leading-relaxed">
+            Meet the unstoppable force behind Hexacore Creation! We are a dynamic powerhouse of visionaries, tech enthusiasts, and strategists dedicated to pioneering innovative solutions and driving extraordinary success.
+          </p>
+        </div>
+      </header>
+
+      {/* Main Content Section */}
+      <main className="max-w-6xl mx-auto px-4 pb-20">
+        <div className="space-y-12">
+          
+          {/* Departments Mapping */}
+          {teamData.map((dept, index) => (
+            <section key={index} className="animate-fade-in-up">
+              
+              {/* Department Header */}
+              <div className="flex items-center gap-3 mb-6 border-b-2 border-slate-200 pb-3">
+                <div className="bg-blue-100 p-2.5 rounded-xl shadow-sm">
+                  {dept.icon}
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-800">
+                  {dept.department}
+                </h2>
+              </div>
+
+              {/* Member Cards Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {dept.members.map((roleGroup, idx) => (
+                  <div 
+                    key={idx} 
+                    className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden group hover:-translate-y-1"
+                  >
+                    {/* Top border accent */}
+                    <div className="h-2 w-full bg-gradient-to-r from-blue-400 to-[#3B5998]"></div>
+                    
+                    <div className="p-6">
+                      <h3 className="text-sm font-bold text-slate-400 mb-4 uppercase tracking-widest">
+                        {roleGroup.role}
+                      </h3>
+                      
+                      <div className="flex flex-wrap gap-2.5">
+                        {/* Name Chips */}
+                        {roleGroup.names.map((name, nIdx) => (
+                          <span 
+                            key={nIdx} 
+                            className="bg-slate-50 border border-slate-200 text-slate-700 px-3.5 py-1.5 rounded-full text-sm font-semibold flex items-center gap-2 hover:bg-blue-50 hover:border-blue-300 hover:text-[#3B5998] transition-colors cursor-default shadow-sm"
+                          >
+                            <div className="w-2 h-2 rounded-full bg-[#3B5998]"></div>
+                            {name.trim()}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              
+            </section>
+          ))}
+
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-slate-400 py-8 text-center border-t-4 border-[#3B5998]">
+        <p className="font-medium tracking-wide">© 2026 Hexacore Creation. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
